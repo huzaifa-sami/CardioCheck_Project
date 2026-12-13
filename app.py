@@ -156,9 +156,9 @@ if not all(os.path.exists(p) for p in [
     st.stop()
 
 try:
-    model = joblib.load(model_path)
-    imputer = joblib.load(imputer_path)
-    scaler = joblib.load(scaler_path)
+ model_path = "random_forest_model.pkl"
+imputer_path = "imputer.pkl"
+scaler_path = "scaler.pkl"
 except Exception as e:
     st.error(f"Could not load model files: {e}")
     st.stop()
