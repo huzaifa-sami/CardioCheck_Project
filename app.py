@@ -129,9 +129,11 @@ div[data-baseweb="select"] > div {
 
 # ---------------- LOAD MODEL ----------------
 
-model_path = "models/random_forest_model.pkl"
-imputer_path = "models/imputer.pkl"
-scaler_path = "models/scaler.pkl"
+# ---------------- LOAD MODEL ----------------
+
+model_path = "random_forest_model.pkl"
+imputer_path = "imputer.pkl"
+scaler_path = "scaler.pkl"
 
 st.sidebar.markdown("# ❤️ CardioCheck")
 st.sidebar.markdown("### Heart Health Assistant")
@@ -152,16 +154,19 @@ st.sidebar.info(
 if not all(os.path.exists(p) for p in [
     model_path, imputer_path, scaler_path
 ]):
-    st.error("Model files not found. Please run main.py first.")
+    st.error("Model files not found. Please check GitHub files.")
     st.stop()
 
 try:
- model_path = "random_forest_model.pkl"
-imputer_path = "imputer.pkl"
-scaler_path = "scaler.pkl"
+    model = joblib.load(model_path)
+    imputer = joblib.load(imputer_path)
+    scaler = joblib.load(scaler_path)
+
 except Exception as e:
     st.error(f"Could not load model files: {e}")
     st.stop()
+
+
 
 
 # ---------------- HERO SECTION ----------------
