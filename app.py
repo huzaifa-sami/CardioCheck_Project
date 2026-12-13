@@ -39,11 +39,29 @@ st.markdown("""
     color: white !important;
 }
 
+
 /* Headings */
-h1, h2, h3 {
-    color: #123B63;
+h1, h2, h3,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+div[data-testid="stMarkdownContainer"] h1,
+div[data-testid="stMarkdownContainer"] h2,
+div[data-testid="stMarkdownContainer"] h3 {
+    color: #123B63 !important;
     font-weight: 700;
 }
+
+/* Keep hero heading white */
+.hero h1 {
+    color: #FFFFFF !important;
+}
+
+/* Main text */
+.stMarkdown p {
+    color: #334E68 !important;
+}
+
 
 /* Paragraphs and labels */
 p, label {
